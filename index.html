@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حبي ليكي</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#fceabb,#f8b500);
+    font-family:Arial, sans-serif;
+}
+.card{
+    width:360px;
+    max-width:95%;
+    background:#fff;
+    border-radius:20px;
+    padding:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    text-align:center;
+}
+.media{
+    width:100%;
+    height:250px;
+    border-radius:15px;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+.media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.hidden{display:none;}
+.message{
+    background:#111;
+    color:#fff;
+    padding:15px;
+    border-radius:15px;
+    margin:10px 0;
+    white-space: pre-wrap; /* عشان النصوص الطويلة تظهر بدون مشاكل */
+}
+input,button{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    margin-top:8px;
+    font-size:16px;
+}
+button{
+    background:#000;
+    color:#fff;
+    cursor:pointer;
+    margin:5px 2px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+    <h4>أنتِ كل حياتي 💖</h4>
+
+    <!-- شاشة إدخال الكود -->
+    <div id="lock">
+        <input type="password" id="code" placeholder="اكتب الكود">
+        <button onclick="unlock()">فتح</button>
+    </div>
+
+    <!-- المحتوى بعد إدخال الكود -->
+    <div id="story" class="hidden">
+
+        <!-- Slide 1 -->
+        <div class="slide">
+            <div class="media">
+                <img src="https://drive.google.com/uc?export=view&id=1gnWNjGzkX5LyaM18CTO_fVAElHunS92j" alt="حب">
+            </div>
+            <div class="message">
+                <p>
+حبوبتي، يارب دايمًا نبقى مع بعض وما نتحرمش من بعض أبدًا.  
+عاوزين السنة دي تبقى سنة أفضل ونكون متفهمين لبعض، مش أول ما حد يزعل ياخد جنب زي السنين اللي فاتت 😄  
+وعاوز أجوزك فـ إنجزي وارضي عن نفسك، ي ام العيال، ورانا عيال عاوزين نربيهم. ✨
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide hidden">
+            <div class="media">
+                <img src="https://drive.google.com/uc?export=view&id=1_yeHJ04EvoposL1PnflkTG183HBtnF7f" alt="حب">
+            </div>
+            <div class="message">
+                <p>
+أحبك بكل لحظة ❤️، وبوعدك أكون جنبك دايمًا 🌹
+                </p>
+            </div>
+        </div>
+
+        <!-- التنقل -->
+        <div>
+            <button onclick="prevSlide()">⬅️ السابق</button>
+            <button onclick="nextSlide()">التالي ➡️</button>
+            <button onclick="location.reload()">🔄 إعادة القصة</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// ✏️ غير الباسورد هنا
+const secretCode = "30/1/2024";
+
+function unlock(){
+    const userCode = document.getElementById("code").value;
+    if(userCode === secretCode){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("story").classList.remove("hidden");
+    }else{
+        alert("الكود غير صحيح");
+    }
+}
+
+// إدارة السلايدات
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+
+function showSlide(index){
+    slides.forEach((slide,i)=>{
+        slide.classList.add('hidden');
+        if(i===index) slide.classList.remove('hidden');
+    });
+}
+
+function nextSlide(){
+    if(currentSlide < slides.length - 1){
+        currentSlide++;
+        showSlide(currentSlide);
+    }
+}
+
+function prevSlide(){
+    if(currentSlide > 0){
+        currentSlide--;
+        showSlide(currentSlide);
+    }
+}
+
+showSlide(currentSlide);
+</script>
+
+</body>
+</html>
